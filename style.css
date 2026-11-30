@@ -1,0 +1,412 @@
+/* =========================================
+   Portfolio - style.css
+   ========================================= */
+
+/* ---------- Colors (change these to re-theme the site) ---------- */
+:root {
+  --bg: #f7f8fb;
+  --bg-alt: #eceef5;
+  --card: #ffffff;
+  --text: #1d2433;
+  --muted: #5b6475;
+  --accent: #4f46e5;
+  --accent-2: #0ea5e9;
+  --line: #e3e6ee;
+  --footer-bg: #151a2b;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* so the sticky header doesn't cover titles */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 70px 0;
+}
+
+.section.alt {
+  background: var(--bg-alt);
+}
+
+h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 38px;
+  height: 38px;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+/* Navigation */
+.nav-list {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-list a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.nav-list a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Menu button is hidden on desktop */
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 22px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+/* ---------- Home / Hero ---------- */
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hello {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.avatar {
+    overflow: hidden;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 72px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar img{
+  width: 105%;
+  height: 105%;
+  object-fit: cover;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 11px 22px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px 8px 0 0;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* ---------- Cards and grids ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.card h3 {
+  margin-bottom: 4px;
+}
+
+.card p,
+.card small {
+  color: var(--muted);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Fits as many columns as possible, at least 240px each */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Education timeline ---------- */
+.timeline {
+  display: grid;
+  gap: 18px;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+}
+
+.timeline .card {
+  position: relative;
+}
+
+/* the little dot on the line */
+.timeline .card::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 26px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Skills ---------- */
+.skill {
+  margin-bottom: 16px;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tags span {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.space-top {
+  margin-top: 22px;
+}
+
+/* ---------- Contact form ---------- */
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--footer-bg);
+  color: #c9cfdf;
+  padding: 40px 0 20px;
+}
+
+.footer h4 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer a {
+  color: #c9cfdf;
+}
+
+.footer a:hover {
+  color: #fff;
+}
+
+.footer li {
+  margin-bottom: 6px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #2a3047;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablet (900px and below) */
+@media (max-width: 900px) {
+  h1 {
+    font-size: 38px;
+  }
+
+  .hero-inner,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar {
+    max-width: 200px;
+    order: -1; /* picture goes above the text */
+  }
+}
+
+/* Mobile (700px and below) */
+@media (max-width: 700px) {
+  .section {
+    padding: 50px 0;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  /* Menu becomes a dropdown under the header */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 20px;
+  }
+
+  .nav.open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+}
