@@ -4,15 +4,15 @@
 
 /* ---------- Colors (change these to re-theme the site) ---------- */
 :root {
-  --bg: #f7f8fb;
-  --bg-alt: #eceef5;
-  --card: #ffffff;
-  --text: #1d2433;
-  --muted: #5b6475;
-  --accent: #4f46e5;
-  --accent-2: #0ea5e9;
-  --line: #e3e6ee;
-  --footer-bg: #151a2b;
+  --bg: #0f1320;;
+  --bg-alt: #151a2b;
+  --card: #181d2e;
+  --text: #eef0f6;
+  --muted: #a3abbd;
+  --accent: #818cf8;
+  --accent-2: #38bdf8;
+  --line: #2a3047;
+  --footer-bg: #0a0d18;
 }
 
 /* ---------- Reset ---------- */
